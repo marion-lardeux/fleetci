@@ -1,15 +1,3 @@
-
-| Étape | Commandes principales |
-|---|---|
-| 1 Cadrage | `make doctor`, `docker run --rm hello-world`, `git init` |
-| 2 App et image (TP3) | `make test`, `make sizes`, `make latency-native`, `make latency-container` |
-| 3 Flotte locale (TP4/TP5) | `make fleet`, `make load` |
-| 4 CI | `./scripts/install-tools.sh`, `make ci-local V=v1`, `.github/workflows/ci.yml` |
-
-Fichiers : `app/app.js` (Express, `/health`, `FAULT=none|error|slow|leak|crash`), `app/Dockerfile` (alpine) et `app/Dockerfile.ubuntu` (TP3, comparaison de tailles),
-`compose.yaml` (registre + 3 nœuds + injecteur TP5), `injector/` (TP5), `bench/latency.js` (TP3 : moyenne, p95, p99), `scripts/` (CI locale, outils).
-
-
 # FleetCI — CI/CD pour une flotte Edge (Projet Cloud, sujet 2)
 
 > Projet du cours Cloud (Edge, automatisation et observabilité). Sujet choisi : **FleetCI**.
