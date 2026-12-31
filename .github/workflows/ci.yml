@@ -48,13 +48,13 @@ jobs:
           image: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
           format: spdx-json
           output-file: sbom.spdx.json
+      - name: Installer Trivy (version figée, la même qu'en local)
+        run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin v0.77.0
       - name: Scan (bloque sur HIGH/CRITICAL corrigeables)
-        uses: aquasecurity/trivy-action@0.24.0
-        with:
-          image-ref: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
-          exit-code: "1"
+        env:
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "${{ env.IMAGE }}@${{ steps.build.outputs.digest }}"
       - uses: sigstore/cosign-installer@v3
       - name: Signature de l'image (par digest)
         run: cosign sign --yes "${{ env.IMAGE }}@${{ steps.build.outputs.digest }}"
