@@ -1,0 +1,6 @@
+node_modules/
+secrets/
+results/*
+!results/.gitkeep
+__pycache__/
+*.oci.tar

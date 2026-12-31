@@ -1,0 +1,14 @@
+{
+  "name": "fleetapp",
+  "version": "1.0.0",
+  "description": "Application témoin FleetCI (suite du TP3 : serveur Express sur le port 3000)",
+  "main": "app.js",
+  "private": true,
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test test/app.test.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

@@ -1,0 +1,14 @@
+# Dockerfile du TP3 (base ubuntu + apt install nodejs), uniquement pour comparer les tailles d'image avec la version alpine (voir scripts/sizes.sh)
+
+FROM ubuntu
+ARG DEBIAN_FRONTEND=noninteractive
+ENV TZ=Europe/Paris
+RUN apt-get update && apt-get install -y nodejs npm && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY package.json package-lock.json /app/
+RUN npm ci --omit=dev
+COPY app.js /app/
+ARG APP_VERSION=dev
+ARG FAULT=none
+ENV APP_VERSION=$APP_VERSION FAULT=$FAULT
+CMD [ "node", "app.js" ]

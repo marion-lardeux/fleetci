@@ -1,0 +1,54 @@
+# Étape 3 : flotte locale = registre d'images + 3 «nœuds  Edge qui exécutent l'application.
+# TP4 : réseaux Docker dédiés (bridge) : "wan" = côté Cloud (registre), "edge" = côté nœuds.
+# TP5 : toute l'infrastructure se décrit dans ce fichier et se lance avec `docker compose`.
+# Plus tard, un orchestrateur (TP6) remplacera ces 3 services statiques : il décidera quelle version
+# tourne sur chaque nœud (canary, rollback) ; ici les nœuds démarrent simplement la version ${VERSION}.
+
+name: fleet
+
+x-node: &node
+  image: ${REGISTRY:-localhost:5000}/fleetapp:${VERSION:-v1}
+  restart: unless-stopped
+  read_only: true                       # le conteneur ne peut rien écrire dans son système de fichiers
+  cap_drop: [ALL]                       # moindre privilège
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 256m                       # ressources Edge limitées
+  cpus: 0.5
+
+services:
+  registry:                             # le «Cloud» : stocke les images ; les nœuds les téléchargent
+    image: registry:2
+    ports: ["5000:5000"]
+    networks: [wan]
+    volumes: [registry-data:/var/lib/registry]
+
+  node-1:
+    <<: *node
+    environment: { NODE_ID: node-1 }
+    ports: ["3001:3000"]                # accessible depuis l'hôte : curl localhost:3001
+    networks: { edge: { aliases: [app-node-1] } }
+  node-2:
+    <<: *node
+    environment: { NODE_ID: node-2 }
+    ports: ["3002:3000"]
+    networks: { edge: { aliases: [app-node-2] } }
+  node-3:
+    <<: *node
+    environment: { NODE_ID: node-3 }
+    ports: ["3003:3000"]
+    networks: { edge: { aliases: [app-node-3] } }
+
+  injector:                             # TP5 : 1000 requêtes toutes les 5 s -> moyenne, p95, p99
+    build: ./injector
+    environment:
+      TARGETS: http://app-node-1:3000,http://app-node-2:3000,http://app-node-3:3000
+      CSV: /results/load.csv
+    volumes: ["./results:/results"]
+    networks: [edge]
+    profiles: [load]
+
+networks:
+  wan: { name: fleet_wan }
+  edge: { name: fleet_edge }
+volumes:
+  registry-data: {}
