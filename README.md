@@ -16,7 +16,7 @@
 | 1 | Cadrage : WSL2 + Docker + dépôt Git | — | Fait |
 | 2 | Application et image | TP3 (Express, Dockerfile, percentiles) | Fait |
 | 3 | Flotte locale (registre + 3 nœuds) | TP4 (réseaux), TP5 (compose, injecteur) | Fait |
-| 4 | CI : tests, multi-arch, SBOM, scan, signature | hors TP (Syft, Trivy, Cosign, buildx) | Fait en local, workflow GitHub non testé |
+| 4 | CI : tests, multi-arch, SBOM, scan, signature | hors TP (Syft, Trivy, Cosign, buildx) | Fait (en local et sur GitHub Actions) |
 | 5 | Orchestrateur : canary, budgets, rollback | TP6 (`customOrc`) | A faire |
 | 6 | Résilience : mode déconnecté, file locale, déduplication, réconciliation | — | A faire |
 | 7 | Sécurité : secrets hors images, identité des nœuds, images vérifiées | — | A faire |
